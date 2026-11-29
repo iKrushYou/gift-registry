@@ -9,7 +9,7 @@
    PICTURE every gift is a tag with a small wrapped present drawn on it
    COLOUR pine band, snow-white ground, holly red accent, gold ribbon
    TYPE Young Serif titles, Figtree text
-   LAYOUT pine header with countdown, filter row, tag grid, how-it-works footer */
+   LAYOUT pine header, filter row, tag grid, how-it-works footer */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0d1813);--ink:light-dark(#15201b,#e8eee9);--mut:light-dark(#5a6a61,#9db0a5);--tag:light-dark(#fff,#16251d);--line:light-dark(#dbe2dc,#2a3c33);--chip:light-dark(#fff,#16251d);--pine:#173a2c;--pine2:#0f2a1f;--red:#c41e3a;--redink:light-dark(#b0182f,#ff7a8c);--gold:#d9a441}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -20,11 +20,8 @@ h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0;text-w
 header{background:radial-gradient(circle at 12% 30%,#ffffff22 0 2px,transparent 3px) 0 0/90px 70px,radial-gradient(circle at 60% 70%,#ffffff18 0 1.5px,transparent 2.5px) 0 0/130px 110px,linear-gradient(160deg,var(--pine),var(--pine2));color:#f3f7f2;padding-bottom:clamp(24px,3vw,40px)}
 .top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+.for{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .sub{margin:10px 0 0;color:#c9d8cf;max-width:56ch}
-.count{display:flex;gap:28px;flex-wrap:wrap}
-.count div{display:grid}
-.count b{font:400 clamp(30px,4vw,40px)/1 "Young Serif",Georgia,serif;color:var(--gold)}
-.count span{font-size:14px;color:#c9d8cf}
 .tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:22px;padding-bottom:6px}
 .tools input[type=search],.tools select{font:16px Figtree,sans-serif;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);padding:0 12px}
 .tools input[type=search]{flex:1 1 220px;max-width:340px}
@@ -95,8 +92,7 @@ dialog p{color:var(--mut);margin:0 0 16px}
 
 <header class="band"><div class="wrap">
 <div class="top">
-<div><h1>Our Christmas List</h1><p class="sub">Thank you for thinking of us. Pick anything here and tap “I’ll get this” so nobody else buys the same gift. Changed your mind? Tap “Never mind” on the same browser.</p></div>
-<div class="count"><div><b id="days">–</b><span id="dayslbl">days to Christmas</span></div><div><b id="left">–</b><span>gifts still open</span></div></div>
+<div><p class="for">For Alex, Brooke, and Oatie</p><h1>Our Christmas List</h1><p class="sub">Thank you for thinking of us. Pick anything here and tap “I’ll get this” so nobody else buys the same gift. Changed your mind? Tap “Never mind” on the same browser.</p></div>
 </div>
 </div></header>
 
@@ -143,11 +139,6 @@ let savedName="";try{savedName=localStorage.getItem("xmas-name")||""}catch(e){}
 let GIFTS=[];const st={cat:"All",q:"",price:"",hide:false};
 const status=(t)=>{const s=$("status");s.textContent=t||"";s.hidden=!t};
 
-const now=new Date();let xm=new Date(now.getFullYear(),11,25);
-if(now>new Date(now.getFullYear(),11,26))xm=new Date(now.getFullYear()+1,11,25);
-const d=Math.max(0,Math.ceil((xm-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
-$("days").textContent=d;$("dayslbl").textContent=d===0?"Merry Christmas!":d===1?"day to Christmas":"days to Christmas";
-
 const fmt=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 function chips(){
   const cats=["All",...new Set(GIFTS.map(g=>g.cat).filter(Boolean))];
@@ -172,7 +163,6 @@ function render(){
   const q=st.q.trim().toLowerCase();
   const list=GIFTS.filter(g=>(st.cat==="All"||g.cat===st.cat)&&g.price>=lo&&g.price<hi&&(!st.hide||g.got<g.want||mine[g.id])&&(!q||(g.name+" "+g.note+" "+g.store).toLowerCase().includes(q)));
   $("grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${GIFTS.length?"No gifts match those filters.":"The list is being wrapped. Check back soon."}</p>`;
-  $("left").textContent=GIFTS.filter(g=>g.got<g.want).length;
 }
 function apply(data){
   GIFTS=(data.gifts||[]).map(g=>({...g,price:Number(g.price)||0,want:Number(g.want)||1,got:Number(g.got)||0}));
