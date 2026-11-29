@@ -61,11 +61,41 @@ function doGet() {
   return out_(state_());
 }
 
+// Like clean_, but with a caller-chosen length limit (for notes and URLs).
+function cell_(s, max) {
+  s = String(s == null ? '' : s).slice(0, max).trim();
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+// Owner-only: add a row to the Gifts tab. Requires Script Property ADMIN_SECRET
+// (Project Settings > Script Properties). Never put the secret in this repo.
+function addGift_(b) {
+  const secret = PropertiesService.getScriptProperties().getProperty('ADMIN_SECRET');
+  if (!secret || String(b.secret || '') !== secret) return out_({ ok: false, error: 'unauthorized' });
+  const g = b.gift || {};
+  const id = String(g.id || '').trim();
+  if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(id)) return out_({ ok: false, error: 'bad_id' });
+  if (!String(g.name || '').trim()) return out_({ ok: false, error: 'bad_name' });
+  const sh = SS.getSheetByName('Gifts');
+  const exists = rows_('Gifts').some(r => String(r.id) === id);
+  if (exists) return out_({ ok: false, error: 'duplicate_id' });
+  const price = Number(g.price) || 0;
+  const want = Math.max(1, Math.floor(Number(g.want)) || 1);
+  const image = g.image ? String(g.image) : 'img/' + id + '.jpg';
+  const row = [
+    id, cell_(g.name, 200), cell_(g.category, 40), price, cell_(g.store, 80),
+    cell_(g.url, 1000), cell_(g.note, 500), want, cell_(image, 200), g.hidden ? 'x' : ''
+  ];
+  sh.appendRow(row);
+  return out_({ ok: true, added: id, ...state_() });
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     const b = JSON.parse(e.postData.contents);
+    if (b.action === 'addGift') return addGift_(b);
     const id = String(b.id || '');
     const token = String(b.token || '');
     if (!/^[0-9a-f]{24}$/.test(token)) return out_({ ok: false, error: 'bad_token', ...state_() });

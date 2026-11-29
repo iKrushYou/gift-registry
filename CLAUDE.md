@@ -55,14 +55,17 @@ Google Sheet "Christmas Registry"  (Gifts tab + Claims tab)
    the past rows were added by temporarily adding an `addNewGifts()` function in the Apps Script editor,
    calling it from `setup()`, running `setup`, then restoring the clean code. Editing the script doesn't
    change the live web app until a new version is deployed.
-   - **Better option for Claude Code:** add an `addGift` POST action guarded by a secret stored in Script
-     Properties (never in this repo), or use `clasp` with the Sheets API.
+   - **Better option (once deployed):** the `addGift` POST action in `Code.gs`. It needs a Script Property
+     `ADMIN_SECRET` (Apps Script > Project Settings > Script Properties; never in this repo). Body:
+     `{"action":"addGift","secret":"...","gift":{"id","name","category","price","store","url","note","want","image","hidden"}}`
+     (`image` defaults to `img/<id>.jpg`; duplicate ids are rejected). Send it as `Content-Type: text/plain`
+     with `curl -L`. Deploying it needs the new-version step below.
 
 ### Deploying backend changes
 Update `apps-script/Code.gs` here, paste it into the Apps Script editor, save, then
 **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. This keeps the same
 web app URL. (A "New deployment" would create a different URL that `index.html` would need.)
-The live deployment is currently **version 2** (with quantity support).
+The live deployment is currently **version 3** (quantity support + `addGift`).
 
 ### Frontend
 Everything is in `index.html`: inline CSS and JS, no build step. Pushing to `main` redeploys Pages within
