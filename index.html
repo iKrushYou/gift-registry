@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Christmas List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, festive, unfussy — a family list, not a store
+   IDEA a table of paper gift tags, each tied with red string
+   PICTURE every gift is a tag with a small wrapped present drawn on it
+   COLOUR pine band, snow-white ground, holly red accent, gold ribbon
+   TYPE Young Serif titles, Figtree text
+   LAYOUT pine header with countdown, filter row, tag grid, how-it-works footer */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0d1813);--ink:light-dark(#15201b,#e8eee9);--mut:light-dark(#5a6a61,#9db0a5);--tag:light-dark(#fff,#16251d);--line:light-dark(#dbe2dc,#2a3c33);--chip:light-dark(#fff,#16251d);--pine:#173a2c;--pine2:#0f2a1f;--red:#c41e3a;--redink:light-dark(#b0182f,#ff7a8c);--gold:#d9a441}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+header{background:radial-gradient(circle at 12% 30%,#ffffff22 0 2px,transparent 3px) 0 0/90px 70px,radial-gradient(circle at 60% 70%,#ffffff18 0 1.5px,transparent 2.5px) 0 0/130px 110px,linear-gradient(160deg,var(--pine),var(--pine2));color:#f3f7f2;padding-bottom:clamp(24px,3vw,40px)}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
+.sub{margin:10px 0 0;color:#c9d8cf;max-width:56ch}
+.count{display:flex;gap:28px;flex-wrap:wrap}
+.count div{display:grid}
+.count b{font:400 clamp(30px,4vw,40px)/1 "Young Serif",Georgia,serif;color:var(--gold)}
+.count span{font-size:14px;color:#c9d8cf}
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:22px;padding-bottom:6px}
+.tools input[type=search],.tools select{font:16px Figtree,sans-serif;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);padding:0 12px}
+.tools input[type=search]{flex:1 1 220px;max-width:340px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
+.tog{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--red)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:34px 22px;padding-top:28px}
+.tw{position:relative;padding-top:26px;filter:drop-shadow(0 6px 10px #0f2a1f1f)}
+.tw::before{content:"";position:absolute;left:50%;top:0;width:2px;height:40px;background:var(--red);transform:rotate(8deg);transform-origin:top}
+.tag{position:relative;background:var(--tag);clip-path:polygon(16% 0,84% 0,100% 9%,100% 100%,0 100%,0 9%);padding:34px 20px 20px;height:100%;display:flex;flex-direction:column}
+.tag::before{content:"";position:absolute;left:50%;top:12px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--gold)}
+.photo{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;margin:4px 0 12px}
+.box{display:block;width:120px;height:90px;margin:4px auto 8px}
+.cat{font-size:13px;font-weight:600;color:var(--redink);margin:0}
+.tag h3{font-size:21px;line-height:1.2;margin:4px 0 6px}
+.note{color:var(--mut);margin:0 0 12px;font-size:15px}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.price{font:400 20px "Young Serif",Georgia,serif;white-space:nowrap}
+.store{font-size:14px;color:var(--mut);text-align:right}
+.qty{font-size:14px;color:var(--mut);margin:8px 0 0}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.act{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;font:600 15px Figtree,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.mine{font-size:14px;font-weight:600;color:var(--pine);background:light-dark(#e3efe7,#21402f);color:light-dark(#173a2c,#bfe3cc);border-radius:8px;padding:6px 10px;margin:12px 0 0;text-align:center}
+.taken .box,.taken .photo,.taken h3,.taken .note,.taken .meta{opacity:.45}
+.stamp{position:absolute;top:58px;right:14px;transform:rotate(-12deg);border:3px solid var(--redink);color:var(--redink);font:700 15px Figtree,sans-serif;padding:3px 10px;border-radius:6px;letter-spacing:.02em}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
+.how h2{font-size:24px;grid-column:1/-1}
+.how h3{font-size:18px;margin-bottom:4px}.how p{margin:0;color:var(--mut)}
+.small{font-size:13px;color:var(--mut);margin-top:28px}
+dialog{border:0;border-radius:16px;padding:28px;max-width:min(440px,92vw);background:var(--tag);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#0f2a1fb3}
+dialog h2{font-size:26px;line-height:1.15;margin-bottom:8px}
+dialog p{color:var(--mut);margin:0 0 16px}
+.warn{background:light-dark(#fff4dc,#3a2f15);color:var(--ink);padding:10px 12px;border-radius:8px;font-size:15px}
+.dact{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.top{align-items:start}.tools input[type=search]{max-width:none}}
+@media(prefers-reduced-motion:no-preference){.tw{transition:transform .25s}.tw:hover{transform:rotate(-1deg) translateY(-3px)}}
+</style>
+<style>
+.status{max-width:1240px;margin:18px auto 0;padding:12px 16px;border-radius:10px;background:light-dark(#fff4dc,#3a2f15);font-size:15px}
+.status[hidden]{display:none}
+.field{display:grid;gap:6px;margin:0 0 16px}
+.field label{font-weight:600;font-size:15px}
+.field input{font:16px Figtree,sans-serif;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.err{color:var(--redink);font-size:14px;margin:-8px 0 12px}
+.err:empty{display:none}
+.skel{height:420px;border-radius:6px;background:linear-gradient(90deg,var(--tag),var(--line),var(--tag));background-size:200% 100%;opacity:.6}
+@media(prefers-reduced-motion:no-preference){.skel{animation:sh 1.4s infinite linear}@keyframes sh{to{background-position:-200% 0}}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gift" viewBox="0 0 120 90">
+<ellipse cx="60" cy="84" rx="44" ry="5" fill="#000" opacity=".12"/>
+<rect x="22" y="40" width="76" height="42" rx="3" fill="var(--w)"/><rect x="72" y="40" width="26" height="42" fill="#000" opacity=".13"/>
+<rect x="54" y="40" width="12" height="42" fill="var(--r)"/>
+<rect x="16" y="28" width="88" height="15" rx="3" fill="var(--w)"/><rect x="16" y="28" width="88" height="4" rx="2" fill="#fff" opacity=".28"/>
+<rect x="54" y="28" width="12" height="15" fill="var(--r)"/>
+<path d="M60 29C46 8 28 16 42 29Z" fill="var(--r)"/><path d="M60 29C74 8 92 16 78 29Z" fill="var(--r)"/>
+<circle cx="60" cy="29" r="6" fill="var(--r)"/><circle cx="58" cy="27" r="2" fill="#fff" opacity=".4"/>
+</symbol></svg>
+
+<header class="band"><div class="wrap">
+<div class="top">
+<div><h1>Our Christmas List</h1><p class="sub">Thank you for thinking of us. Pick anything here and tap “I’ll get this” so nobody else buys the same gift. Changed your mind? Tap “Never mind” on the same browser.</p></div>
+<div class="count"><div><b id="days">–</b><span id="dayslbl">days to Christmas</span></div><div><b id="left">–</b><span>gifts still open</span></div></div>
+</div>
+</div></header>
+
+<p class="status" id="status" hidden></p>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tools">
+<input type="search" id="q" placeholder="Search gifts" aria-label="Search gifts">
+<div class="chips" id="chips" role="group" aria-label="Category"></div>
+<select id="price" aria-label="Price"><option value="">Any price</option><option value="0-25">Under $25</option><option value="25-75">$25–$75</option><option value="75-99999">$75 and up</option></select>
+<label class="tog"><input type="checkbox" id="hide"> Hide taken gifts</label>
+</div>
+<div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+
+<section class="how">
+<h2>How it works</h2>
+<div><h3>Choose a gift</h3><p>Anything on a tag is fair game. The store link is just a suggestion, so buy wherever you like.</p></div>
+<div><h3>Claim it</h3><p>Tap “I’ll get this” and add your name. The tag is marked taken right away for everyone, so nothing gets doubled up.</p></div>
+<div><h3>Send it our way</h3><p>Bring it on Christmas Eve or ask us for the shipping address. Gift receipts are always appreciated.</p></div>
+</section>
+</div></main>
+
+<dialog id="dlg"><form id="frm" method="dialog">
+<h2 id="dt"></h2><p>Your name is only shared with us, so we know who to thank.</p>
+<div class="field"><label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="80" required></div>
+<p class="err" id="derr"></p>
+<div class="dact"><button class="btn p" id="go" type="submit">Claim this gift</button><button class="btn" id="x" type="button">Cancel</button></div>
+</form></dialog>
+
+<script>
+{
+/* Google Apps Script web app URL */
+const API_URL="https://script.google.com/macros/s/AKfycbyJdulyDabSbuy20lw4xrFL6P5EFDVFwX159aqD_ib2rp5-_-BYWkBH0A8YAk5L0MkaIw/exec";
+const CATS={Home:["#2f6b4f","#d9a441"],Kitchen:["#c41e3a","#f4efe4"],Books:["#1f4e79","#c41e3a"],Outdoors:["#d9a441","#173a2c"],"Little things":["#7a2048","#d9a441"],Experiences:["#ece6da","#c41e3a"]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u)?u:"#";
+const safeImg=u=>/^(img\/[\w.-]+|https:\/\/[^\s"]+)$/.test(u||"")?u:"";
+let mine={};try{mine=JSON.parse(localStorage.getItem("xmas-claims")||"{}")}catch(e){}
+const saveMine=()=>{try{localStorage.setItem("xmas-claims",JSON.stringify(mine))}catch(e){}};
+let savedName="";try{savedName=localStorage.getItem("xmas-name")||""}catch(e){}
+let GIFTS=[];const st={cat:"All",q:"",price:"",hide:false};
+const status=(t)=>{const s=$("status");s.textContent=t||"";s.hidden=!t};
+
+const now=new Date();let xm=new Date(now.getFullYear(),11,25);
+if(now>new Date(now.getFullYear(),11,26))xm=new Date(now.getFullYear()+1,11,25);
+const d=Math.max(0,Math.ceil((xm-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
+$("days").textContent=d;$("dayslbl").textContent=d===0?"Merry Christmas!":d===1?"day to Christmas":"days to Christmas";
+
+const fmt=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function chips(){
+  const cats=["All",...new Set(GIFTS.map(g=>g.cat).filter(Boolean))];
+  if(!cats.includes(st.cat))st.cat="All";
+  $("chips").innerHTML=cats.length>2?cats.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===st.cat}">${esc(c)}</button>`).join(""):"";
+}
+function card(g){
+  const taken=g.got>=g.want,[w,r]=CATS[g.cat]||["#2f6b4f","#d9a441"],img=safeImg(g.img),m=mine[g.id];
+  return `<div class="tw"><article class="tag${taken&&!m?" taken":""}">
+  ${taken&&!m?'<span class="stamp">Taken</span>':""}
+  ${img?`<img class="photo" src="${esc(img)}" alt="${esc(g.name)}" loading="lazy">`:`<svg class="box" style="--w:${w};--r:${r}" aria-hidden="true"><use href="#gift"/></svg>`}
+  <p class="cat">${esc(g.cat)}</p><h3>${esc(g.name)}</h3><p class="note">${esc(g.note)}</p>
+  <div class="meta"><span class="price">${fmt(g.price)}</span><span class="store">${esc(g.store)}</span></div>
+  ${g.want>1?`<p class="qty">${g.got} of ${g.want} claimed</p><div class="bar"><i style="width:${Math.min(100,g.got/g.want*100)}%"></i></div>`:""}
+  ${m?'<p class="mine">You’re getting this. Thank you!</p>':""}
+  <div class="act"><a class="btn" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">View at store</a>
+  ${m?`<button class="btn" data-undo="${esc(g.id)}">Never mind</button>`:`<button class="btn p" data-id="${esc(g.id)}"${taken?" disabled":""}>${taken?"Already taken":"I’ll get this"}</button>`}</div>
+  </article></div>`;
+}
+function render(){
+  const [lo,hi]=st.price?st.price.split("-").map(Number):[0,1e9];
+  const q=st.q.trim().toLowerCase();
+  const list=GIFTS.filter(g=>(st.cat==="All"||g.cat===st.cat)&&g.price>=lo&&g.price<hi&&(!st.hide||g.got<g.want||mine[g.id])&&(!q||(g.name+" "+g.note+" "+g.store).toLowerCase().includes(q)));
+  $("grid").innerHTML=list.length?list.map(card).join(""):`<p class="empty">${GIFTS.length?"No gifts match those filters.":"The list is being wrapped. Check back soon."}</p>`;
+  $("left").textContent=GIFTS.filter(g=>g.got<g.want).length;
+}
+function apply(data){
+  GIFTS=(data.gifts||[]).map(g=>({...g,price:Number(g.price)||0,want:Number(g.want)||1,got:Number(g.got)||0}));
+  for(const id of Object.keys(mine))if(!GIFTS.some(g=>g.id===id))delete mine[id];
+  saveMine();chips();render();
+}
+async function load(){
+  try{const r=await fetch(API_URL);apply(await r.json());status("")}
+  catch(e){status("The list couldn’t load right now. Please refresh in a minute.");if(!GIFTS.length)$("grid").innerHTML=""}
+}
+async function post(body){
+  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  return r.json();
+}
+const tok=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
+
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.cat=b.dataset.c;for(const c of $("chips").children)c.setAttribute("aria-pressed",c===b);render()});
+$("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+$("price").addEventListener("change",e=>{st.price=e.target.value;render()});
+$("hide").addEventListener("change",e=>{st.hide=e.target.checked;render()});
+
+const dlg=$("dlg");let cur=null;
+$("grid").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-id]");
+  if(b){cur=GIFTS.find(x=>x.id===b.dataset.id);if(!cur)return;
+    $("dt").textContent="Getting the "+cur.name.charAt(0).toLowerCase()+cur.name.slice(1)+"?";
+    $("nm").value=savedName;$("derr").textContent="";$("go").disabled=false;$("go").textContent="Claim this gift";
+    try{dlg.showModal()}catch(err){dlg.setAttribute("open","")}
+    return;}
+  const u=e.target.closest("button[data-undo]");
+  if(u){const id=u.dataset.undo;u.disabled=true;u.textContent="Releasing…";
+    try{const res=await post({action:"unclaim",id,token:mine[id]});delete mine[id];saveMine();apply(res)}
+    catch(err){u.disabled=false;u.textContent="Never mind";status("That didn’t go through. Please try again.")}}
+});
+$("frm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!cur)return;
+  const name=$("nm").value.trim();if(!name){$("derr").textContent="Please add your name.";return}
+  savedName=name;try{localStorage.setItem("xmas-name",name)}catch(err){}
+  $("go").disabled=true;$("go").textContent="Claiming…";
+  const token=tok();
+  try{const res=await post({action:"claim",id:cur.id,name,token});
+    if(res.ok){mine[cur.id]=token;dlg.close()}
+    else{$("derr").textContent=res.error==="taken"?"Someone just claimed this one. Pick another?":"That didn’t go through. Please try again.";$("go").disabled=false;$("go").textContent="Claim this gift"}
+    apply(res);
+  }catch(err){$("derr").textContent="That didn’t go through. Please try again.";$("go").disabled=false;$("go").textContent="Claim this gift"}
+});
+$("x").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+load();
+}
+</script>
+</body></html>
