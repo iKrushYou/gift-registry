@@ -60,6 +60,8 @@ Google Sheet "Christmas Registry"  (Gifts tab + Claims tab)
      `{"action":"addGift","secret":"...","gift":{"id","name","category","price","store","url","note","want","image","hidden"}}`
      (`image` defaults to `img/<id>.jpg`; duplicate ids are rejected). Send it as `Content-Type: text/plain`
      with `curl -L`. Deploying it needs the new-version step below.
+     The secret is set in Script Properties and saved locally at `.private/ADMIN_SECRET` (gitignored;
+     read it with `cat .private/ADMIN_SECRET`, never commit or print it in files).
 
 ### Deploying backend changes
 Update `apps-script/Code.gs` here, paste it into the Apps Script editor, save, then
