@@ -75,6 +75,8 @@ dialog p{color:var(--mut);margin:0 0 16px}
 .status[hidden]{display:none}
 .field{display:grid;gap:6px;margin:0 0 16px}
 .field label{font-weight:600;font-size:15px}
+.field select{font:16px Figtree,sans-serif;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.field[hidden]{display:none}
 .field input{font:16px Figtree,sans-serif;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
 .err{color:var(--redink);font-size:14px;margin:-8px 0 12px}
 .err:empty{display:none}
@@ -120,6 +122,7 @@ dialog p{color:var(--mut);margin:0 0 16px}
 <dialog id="dlg"><form id="frm" method="dialog">
 <h2 id="dt"></h2><p>Your name is only shared with us, so we know who to thank.</p>
 <div class="field"><label for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="80" required></div>
+<div class="field" id="qf" hidden><label for="qty">How many are you getting?</label><select id="qty"></select></div>
 <p class="err" id="derr"></p>
 <div class="dact"><button class="btn p" id="go" type="submit">Claim this gift</button><button class="btn" id="x" type="button">Cancel</button></div>
 </form></dialog>
@@ -134,6 +137,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const safeUrl=u=>/^https:\/\//.test(u)?u:"#";
 const safeImg=u=>/^(img\/[\w.-]+|https:\/\/[^\s"]+)$/.test(u||"")?u:"";
 let mine={};try{mine=JSON.parse(localStorage.getItem("xmas-claims")||"{}")}catch(e){}
+for(const k of Object.keys(mine))if(typeof mine[k]==="string")mine[k]={t:mine[k],q:1};
 const saveMine=()=>{try{localStorage.setItem("xmas-claims",JSON.stringify(mine))}catch(e){}};
 let savedName="";try{savedName=localStorage.getItem("xmas-name")||""}catch(e){}
 let GIFTS=[];const st={cat:"All",q:"",price:"",hide:false};
@@ -157,8 +161,8 @@ function card(g){
   ${img?`<img class="photo" src="${esc(img)}" alt="${esc(g.name)}" loading="lazy">`:`<svg class="box" style="--w:${w};--r:${r}" aria-hidden="true"><use href="#gift"/></svg>`}
   <p class="cat">${esc(g.cat)}</p><h3>${esc(g.name)}</h3><p class="note">${esc(g.note)}</p>
   <div class="meta"><span class="price">${fmt(g.price)}</span><span class="store">${esc(g.store)}</span></div>
-  ${g.want>1?`<p class="qty">${g.got} of ${g.want} claimed</p><div class="bar"><i style="width:${Math.min(100,g.got/g.want*100)}%"></i></div>`:""}
-  ${m?'<p class="mine">You’re getting this. Thank you!</p>':""}
+  ${g.want>1?`<p class="qty">We’d love ${g.want} · ${g.got} claimed</p><div class="bar"><i style="width:${Math.min(100,g.got/g.want*100)}%"></i></div>`:""}
+  ${m?`<p class="mine">${m.q>1?`You’re getting ${m.q} of these.`:"You’re getting this."} Thank you!</p>`:""}
   <div class="act"><a class="btn" href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">View at store</a>
   ${m?`<button class="btn" data-undo="${esc(g.id)}">Never mind</button>`:`<button class="btn p" data-id="${esc(g.id)}"${taken?" disabled":""}>${taken?"Already taken":"I’ll get this"}</button>`}</div>
   </article></div>`;
@@ -195,12 +199,13 @@ $("grid").addEventListener("click",async e=>{
   const b=e.target.closest("button[data-id]");
   if(b){cur=GIFTS.find(x=>x.id===b.dataset.id);if(!cur)return;
     $("dt").textContent="Getting the "+cur.name.charAt(0).toLowerCase()+cur.name.slice(1)+"?";
-    $("nm").value=savedName;$("derr").textContent="";$("go").disabled=false;$("go").textContent="Claim this gift";
+    $("nm").value=savedName;$("derr").textContent="";
+    const left=cur.want-cur.got;$("qf").hidden=left<2;$("qty").innerHTML=Array.from({length:left},(_,i)=>`<option value="${i+1}">${i+1===left&&left>1?`${i+1} (all of them)`:i+1}</option>`).join("");$("go").disabled=false;$("go").textContent="Claim this gift";
     try{dlg.showModal()}catch(err){dlg.setAttribute("open","")}
     return;}
   const u=e.target.closest("button[data-undo]");
   if(u){const id=u.dataset.undo;u.disabled=true;u.textContent="Releasing…";
-    try{const res=await post({action:"unclaim",id,token:mine[id]});delete mine[id];saveMine();apply(res)}
+    try{const res=await post({action:"unclaim",id,token:mine[id].t});delete mine[id];saveMine();apply(res)}
     catch(err){u.disabled=false;u.textContent="Never mind";status("That didn’t go through. Please try again.")}}
 });
 $("frm").addEventListener("submit",async e=>{
@@ -208,10 +213,10 @@ $("frm").addEventListener("submit",async e=>{
   const name=$("nm").value.trim();if(!name){$("derr").textContent="Please add your name.";return}
   savedName=name;try{localStorage.setItem("xmas-name",name)}catch(err){}
   $("go").disabled=true;$("go").textContent="Claiming…";
-  const token=tok();
-  try{const res=await post({action:"claim",id:cur.id,name,token});
-    if(res.ok){mine[cur.id]=token;dlg.close()}
-    else{$("derr").textContent=res.error==="taken"?"Someone just claimed this one. Pick another?":"That didn’t go through. Please try again.";$("go").disabled=false;$("go").textContent="Claim this gift"}
+  const token=tok(),qty=Number($("qty").value)||1;
+  try{const res=await post({action:"claim",id:cur.id,name,token,qty});
+    if(res.ok){mine[cur.id]={t:token,q:qty};dlg.close()}
+    else{$("derr").textContent=res.error==="taken"?"Someone just claimed this one. Pick another?":res.error==="too_many"?`Only ${res.left} left now. Please pick a smaller number.`:"That didn’t go through. Please try again.";if(res.error==="too_many"){cur=(res.gifts||[]).find(x=>x.id===cur.id)||cur;const l=Math.max(1,res.left||1);$("qty").innerHTML=Array.from({length:l},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");$("qf").hidden=l<2}$("go").disabled=false;$("go").textContent="Claim this gift"}
     apply(res);
   }catch(err){$("derr").textContent="That didn’t go through. Please try again.";$("go").disabled=false;$("go").textContent="Claim this gift"}
 });
