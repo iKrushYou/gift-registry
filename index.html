@@ -172,7 +172,7 @@ function render(){
 }
 function apply(data){
   GIFTS=(data.gifts||[]).map(g=>({...g,price:Number(g.price)||0,want:Number(g.want)||1,got:Number(g.got)||0}));
-  for(const id of Object.keys(mine))if(!GIFTS.some(g=>g.id===id))delete mine[id];
+  for(const id of Object.keys(mine)){const g=GIFTS.find(x=>x.id===id);if(!g||g.got<1)delete mine[id]}
   saveMine();chips();render();
 }
 async function load(){
