@@ -9,7 +9,7 @@
    PICTURE every gift is a tag with a small wrapped present drawn on it
    COLOUR pine band, snow-white ground, holly red accent, gold ribbon
    TYPE Young Serif titles, Figtree text
-   LAYOUT pine header, filter row, tag grid, how-it-works footer */
+   LAYOUT pine header, filter row, tag grid */
 :root{color-scheme:light dark;--bg:light-dark(#f4f6f2,#0d1813);--ink:light-dark(#15201b,#e8eee9);--mut:light-dark(#5a6a61,#9db0a5);--tag:light-dark(#fff,#16251d);--line:light-dark(#dbe2dc,#2a3c33);--chip:light-dark(#fff,#16251d);--pine:#173a2c;--pine2:#0f2a1f;--red:#c41e3a;--redink:light-dark(#b0182f,#ff7a8c);--gold:#d9a441}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -54,9 +54,6 @@ h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05}
 .taken .box,.taken .photo,.taken h3,.taken .note,.taken .meta{opacity:.45}
 .stamp{position:absolute;top:58px;right:14px;transform:rotate(-12deg);border:3px solid var(--redink);color:var(--redink);font:700 15px Figtree,sans-serif;padding:3px 10px;border-radius:6px;letter-spacing:.02em}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
-.how h2{font-size:24px;grid-column:1/-1}
-.how h3{font-size:18px;margin-bottom:4px}.how p{margin:0;color:var(--mut)}
 .small{font-size:13px;color:var(--mut);margin-top:28px}
 dialog{border:0;border-radius:16px;padding:28px;max-width:min(440px,92vw);background:var(--tag);color:var(--ink);box-shadow:0 20px 60px #0008}
 dialog::backdrop{background:#0f2a1fb3}
@@ -107,12 +104,6 @@ dialog p{color:var(--mut);margin:0 0 16px}
 </div>
 <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
 
-<section class="how">
-<h2>How it works</h2>
-<div><h3>Choose a gift</h3><p>Anything on a tag is fair game. The store link is just a suggestion, so buy wherever you like.</p></div>
-<div><h3>Claim it</h3><p>Tap “I’ll get this” and add your name. The tag is marked taken right away for everyone, so nothing gets doubled up.</p></div>
-<div><h3>Send it our way</h3><p>Bring it on Christmas Eve or ask us for the shipping address. Gift receipts are always appreciated.</p></div>
-</section>
 </div></main>
 
 <dialog id="dlg"><form id="frm" method="dialog">
